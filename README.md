@@ -26,7 +26,7 @@ go test -v ./...
 1. Clone this repository into `/home/ideacosmic/stacks/ideacosmic-linux-srv-dashboard`:
    ```bash
    cd /home/ideacosmic/stacks
-   git clone <your-repo-url> ideacosmic-linux-srv-dashboard
+   git clone https://github.com/Saranwich/ideacosmic-linux-srv-dashboard.git ideacosmic-linux-srv-dashboard
    cd ideacosmic-linux-srv-dashboard
    ```
 2. *(Optional)* Configure instant Discord/webhook alerts:

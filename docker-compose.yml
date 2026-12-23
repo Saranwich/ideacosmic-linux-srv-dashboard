@@ -1,0 +1,23 @@
+services:
+  dashboard:
+    build: .
+    container_name: ideacosmic-dashboard
+    restart: unless-stopped
+    read_only: true
+    # Bind ONLY to localhost so Docker does not bypass ufw onto the dorm LAN.
+    # Expose privately over Tailscale with: sudo tailscale serve --bg 8080
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      TZ: Asia/Bangkok
+      ADDR: ":8080"
+      MOCK_MODE: "false"
+      SYS_PATH: /host/sys
+      PROC_PATH: /host/proc
+      ROOT_PATH: /host/root
+      POLL_INTERVAL: 2s
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+    volumes:
+      - /sys:/host/sys:ro
+      - /proc:/host/proc:ro
+      - /:/host/root:ro
